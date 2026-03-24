@@ -2,6 +2,11 @@
 
 Real-time multiplayer game platform built around Pong, chat, tournaments, OAuth authentication, and a secondary websocket game service.
 
+Project made by:
+- **Gabriel Pereira** - [gneto-cpereira](https://github.com/gneto-cpereira)
+- **Yaroslav Derevenskyi** - [yadereve](https://github.com/yadereve)
+- **Diogo Santos** - [magalvo](https://github.com/Magalvo)
+- **João Gonçalo** - [JoaoGoncal0](https://github.com/JoaoGoncal0)
 ## Stack
 
 - Frontend: TypeScript, Vite, Tailwind, Babylon.js, Nginx
@@ -30,7 +35,7 @@ The project runs with Docker Compose and starts these services:
 1. Clone and enter the project.
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/gneto-cpereira/ft_transcendence.git
 cd ft_transcendence
 ```
 
@@ -69,20 +74,6 @@ make build    # rebuild images without cache
 make re       # restart stack and prune dangling images
 make dbre     # recreate auth database volume
 make fclean   # full cleanup (volumes/images/networks)
-```
-
-## Development Tests
-
-There are service-level tests in:
-
-- backend/Auth/test
-- frontend/test
-
-Examples:
-
-```bash
-cd backend/Auth && npm test
-cd frontend && npm test
 ```
 
 ## Project Layout
