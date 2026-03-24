@@ -1,0 +1,97 @@
+# ft_transcendence
+
+Real-time multiplayer game platform built around Pong, chat, tournaments, OAuth authentication, and a secondary websocket game service.
+
+## Stack
+
+- Frontend: TypeScript, Vite, Tailwind, Babylon.js, Nginx
+- API services: Node.js, Fastify, Socket.IO
+- Database: SQLite (inside Docker volume)
+- Infra: Docker Compose + Make
+
+## Architecture
+
+The project runs with Docker Compose and starts these services:
+
+- Frontend (Nginx, TLS termination)
+- Gateway (Fastify reverse proxy)
+- Auth/API service (Fastify + Socket.IO + SQLite)
+- SpacedOut service (websocket game backend)
+- Mailpit (development SMTP + inbox UI)
+
+## Prerequisites
+
+- Docker with Compose plugin
+- GNU Make
+- OpenSSL (used by Makefile setup to generate runtime secrets)
+
+## Quick Start
+
+1. Clone and enter the project.
+
+```bash
+git clone <repository-url>
+cd ft_transcendence
+```
+
+2. Start the full stack.
+
+```bash
+make
+```
+
+What this does automatically:
+
+- creates backend/Auth/.env if missing
+- creates .secrets/jwt_secret.txt if missing
+- creates .secrets/google_client_secret.txt if missing (empty by default)
+- builds and starts all containers
+
+## Access
+
+- App (HTTPS): [https://localhost:8443](https://localhost:8443)
+- Mailpit UI: [http://localhost:8025](http://localhost:8025)
+
+Notes:
+
+- HTTPS uses a self-signed certificate generated in the frontend image.
+- If you use Google OAuth, set a real value in .secrets/google_client_secret.txt.
+
+## Common Commands
+
+```bash
+make          # setup + docker compose up -d --build
+make down     # stop and remove containers
+make logs     # show logs
+make logs-f   # follow logs
+make status   # docker compose ps
+make build    # rebuild images without cache
+make re       # restart stack and prune dangling images
+make dbre     # recreate auth database volume
+make fclean   # full cleanup (volumes/images/networks)
+```
+
+## Development Tests
+
+There are service-level tests in:
+
+- backend/Auth/test
+- frontend/test
+
+Examples:
+
+```bash
+cd backend/Auth && npm test
+cd frontend && npm test
+```
+
+## Project Layout
+
+```text
+backend/
+  Auth/      # auth, chat, game, tournaments, sqlite schema
+  Gateway/   # API proxy layer
+frontend/    # SPA client + static build served by Nginx
+SpacedOut/   # additional websocket game backend
+shared/      # shared types/utilities
+```
