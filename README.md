@@ -7,12 +7,24 @@ Project made by:
 - **Yaroslav Derevenskyi** - [yadereve](https://github.com/yadereve)
 - **Diogo Santos** - [magalvo](https://github.com/Magalvo)
 - **João Gonçalo** - [JoaoGoncal0](https://github.com/JoaoGoncal0)
+
 ## Stack
 
 - Frontend: TypeScript, Vite, Tailwind, Babylon.js, Nginx
 - API services: Node.js, Fastify, Socket.IO
 - Database: SQLite (inside Docker volume)
 - Infra: Docker Compose + Make
+
+## Demonstrantion
+
+<img width="1920" height="1080" alt="Screenshot 2026-03-24 134758" src="https://github.com/user-attachments/assets/d71b7e3b-bc90-4458-9cfe-62886d1b6e4f" />
+
+https://github.com/user-attachments/assets/c77ed5ca-38e3-4173-a986-1d3f06133603
+
+https://github.com/user-attachments/assets/fa93f358-3202-4eb7-9506-07f7ee0d6856
+
+https://github.com/user-attachments/assets/056681e1-bf05-4d65-8b6c-b0c78a5f3f6c
+
 
 ## Architecture
 
